@@ -1,0 +1,38 @@
+Namespace(Name="UV")
+{
+    Function Center(in vec2 uv, out vec2 result) {
+        result = uv - 0.5;
+    }
+
+    Function Uncenter(in vec2 uv, out vec2 result) {
+        result = uv + 0.5;
+    }
+
+    Function TilingOffset(in vec2 uv, in vec2 tiling, in vec2 offset, out vec2 result) {
+        result = uv * tiling + offset;
+    }
+
+    Function RotateAround(in vec2 uv, in float angle, in vec2 pivot, out vec2 result) {
+        float s = sin(angle);
+        float c = cos(angle);
+        float2 p = uv - pivot;
+        result = float2(c * p.x - s * p.y, s * p.x + c * p.y) + pivot;
+    }
+
+    Function AspectCorrect(in vec2 uv, in vec2 resolution, out vec2 result) {
+        float aspect = resolution.x / max(resolution.y, 1e-5);
+        result = (uv - 0.5) * float2(aspect, 1.0) + 0.5;
+    }
+
+    Function Polar(in vec2 uv, out vec2 result) {
+        float2 p = uv - 0.5;
+        float angle = atan2(p.y, p.x) / 6.28318530718 + 0.5;
+        float radius = length(p) * 2.0;
+        result = float2(angle, radius);
+    }
+
+    Function RadialMask(in vec2 uv, in float radius, in float softness, out float result) {
+        float d = length(uv - 0.5);
+        result = 1.0 - smoothstep(radius, radius + max(softness, 1e-5), d);
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@typedreammoon/dreamshader-uv",
+  "version": "1.0.0",
+  "displayName": "DreamShader UV",
+  "description": "UV transform and screen-space coordinate helpers for DreamShaderLang.",
+  "author": "TypeDreamMoon",
+  "repository": "https://github.com/TypeDreamMoon/dreamshader-uv",
+  "license": "MIT",
+  "dreamshader": {
+    "language": "DreamShaderLang",
+    "version": ">=1.0.0",
+    "entry": "Library/UV.dsh"
+  },
+  "keywords": ["uv", "rotate", "tiling", "polar"]
+}
